@@ -6,4 +6,6 @@ My classwork for [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Die
 - Class 7: [Machine Learning Part 1](class7/class7file)
 - Class 8: [Machine Learning Part 2](class8/class8lab)
 - Class 9: [Structural Bioinformatics](Class9lab_files/class9part2)
-- Class 10: This
+- Class 10: [Halloween Candy Miniproject](Class10/Class10lab_files)
+- Class 11: [Alphafold and Structural Prediction](Class11/*.qmd)
+- Class 13: [Genome informatics](Class13Lab/*.qmd)
