@@ -1,0 +1,262 @@
+---
+title: "Class 12 Lab"
+author: "Claire Egan"
+format: pdf
+---
+
+##Background
+
+```{r, message=FALSE}
+library(DESeq2)
+```
+
+##Data Import
+```{r}
+
+counts <- read.csv("airway_scaledcounts.csv", row.names=1)
+metadata <-  read.csv("airway_metadata.csv")
+```
+
+```{r}
+head(counts)
+```
+
+
+>Q. 1 How many genes are in this dataset?
+
+```{r}
+dim(counts)
+```
+There are 38,694 total genes in this dataset.
+>Q. 2 How many total cell lines (experiments) and of those how many controls?
+
+```{r}
+nrow(metadata)
+table(metadata$dex)
+View(metadata)
+```
+Eight total experiments, four of which are controls
+
+##Analysis
+
+Lets extract out just the control samples and then just the treated into separate data.frame files
+
+```{r}
+control.inds<- metadata$dex == "control"
+control.counts<-counts[,control.inds]
+
+```
+
+```{r}
+dim(control.counts)
+```
+```{r}
+ treated.inds <- metadata$dex == "treated"
+treated.counts <- counts [, treated.inds]
+
+```
+
+```{r}
+dim(treated.counts)
+```
+```{r}
+control.mean <- rowMeans( control.counts )
+head(control.mean)
+```
+```{r}
+#library(dplyr)
+#control <- metadata %>% filter(dex=="control")
+#control.counts <- counts %>% select(control$id) 
+#control.mean <- rowSums(control.counts)/4
+#head(control.mean)
+```
+
+
+>Q3. How would you make the above code in either approach more robust? Is there a function that could help here?
+
+Instead of dividing by 4, I could determine the control mean using the rowMeans function. This way, if there are more than four controls, the code would still calculate the mean correctly, instead of just dividing by 4. 
+
+>Q4. Follow the same procedure for the treated samples (i.e. calculate the mean per gene across drug treated samples and assign to a labeled vector called treated.mean)
+
+```{r}
+treated.mean <- rowMeans( treated.counts )
+head(treated.mean)
+```
+```{r}
+meancounts <-data.frame(control.mean, treated.mean)
+
+head(meancounts)
+```
+
+>Q. 5
+
+```{r}
+plot(meancounts[,1],meancounts[,2], xlab="Control", ylab="Treated")
+```
+Or do the plot with ggplot
+```{r}
+library(ggplot2)
+ggplot(meancounts) +
+  aes(control.mean, treated.mean) +
+  geom_point(alpha=0.2)
+```
+>Q6. Try plotting both axes on a log scale. What is the argument to plot() that allows you to do this?
+
+```{r}
+plot(meancounts, log="xy")
+```
+
+```{r}
+library(ggplot2)
+ggplot(meancounts) +
+  aes(control.mean, treated.mean) +
+  geom_point(alpha=0.2)+
+  scale_x_log10()+
+  scale_y_log10()
+
+
+```
+We often use the concept of "fold change" this is just the log fraction of treated/control
+
+
+```{r}
+log2(80/20)
+```
+
+```{r}
+meancounts$log2fc <- log2(meancounts$treated.mean/meancounts$control.mean)
+head(meancounts)
+```
+The off Nan and -Inf values in here are all due to the zero count genes that we need to remove before doing any real analysis - as we can't say anything about them anyway (we have no data form them!)
+
+```{r}
+to.keep <- rowSums(meancounts[,1:2])>10
+mycounts <- meancounts[to.keep, ]
+```
+
+>Q7. What is the purpose of the arr.ind argument in the which() function call above? Why would we then take the first column of the output and need to call the unique() function?
+
+The arr.ind=TRUE argument will clause which() to return both the row and column indices (i.e. positions) where there are TRUE values. In this case this will tell us which genes (rows) and samples (columns) have zero counts.  Calling unique() will ensure we don’t count any row twice if it has zero entries in both samples.
+
+>Q. How many genes do we have left after this filter?
+
+```{r}
+nrow(mycounts)
+```
+16,490 genes remain
+
+>Q8. How many genes are up regulated with a log2fc >= +2
+
+```{r}
+up.ind <- mycounts$log2fc >= 2
+count(up.ind)
+```
+127 genes are upregulated
+
+>Q9. Using the down.ind vector above can you determine how many down regulated genes we have at the greater than 2 fc level? 
+
+
+```{r}
+down.ind <- mycounts$log2fc <= (-2)
+count(down.ind)
+```
+142 genes are downregulated.
+
+>Q10. Do you trust these results? Why or why not?
+
+No, because no statistical significance is attached to these results, so there is no way to know if these differences are meaningful.
+
+
+##DESeq
+
+Lets put some stats behind our numbers
+
+```{r. message=FALSE}
+library(DESeq2)
+
+```
+For DESeq, we need to supply 3 things in a very specific data structure
+- countData (our counts)
+- colData ( our metadata)
+- design (the setup of our our experiments)
+
+```{r}
+dds <- DESeqDataSetFromMatrix(countData = counts,
+                              colData = metadata,
+                              design = ~dex)
+```
+```{r}
+dds<- DESeq(dds)
+```
+```{r}
+res<- results(dds)
+head(res)
+```
+##Save our results
+
+```{r}
+write.csv(res, file="my_results_lab12.csv")
+```
+
+##Summary results figure
+
+A common summary figure combines log2 fold changes with adjusted P-values and is called a Volcano plot:
+
+```{r}
+ggplot(res) + 
+  aes(log2FoldChange, -log(padj))+
+  geom_point() +
+  geom_vline(xintercept=c(+2,-2), col="red")+
+  geom_hline(yintercept=-log(0.05), col="red")
+```
+Lets add some pretty color.
+
+```{r}
+my_cols <- rep("grey", nrow(res))
+
+my_cols[res$log2FoldChange>=2] <-"violet"
+my_cols[res$log2FoldChange<=-2]<-"lightgreen"
+my_cols[res$padj >0.05] <- "grey"
+
+
+ggplot(res) + 
+  aes(log2FoldChange, -log(padj))+
+  geom_point(colour = my_cols) +
+  geom_vline(xintercept=c(+2,-2), col="red")+
+  geom_hline(yintercept=-log(0.05), col="red")
+
+
+```
+## Adding annotation data
+
+```{r}
+library(AnnotationDbi)
+library(org.Hs.eg.db)
+```
+
+```{r}
+columns(org.Hs.eg.db)
+```
+```{r}
+res$symbol <- mapIds(org.Hs.eg.db,
+       keys=rownames(res), # current ids
+       keytype= "ENSEMBL", #current id format
+       column="SYMBOL") # the new format I want to map
+
+res$genename <-  mapIds(org.Hs.eg.db,
+       keys=rownames(res), # current ids
+       keytype= "ENSEMBL", #current id format
+       column="GENENAME") # the new format I want to map#"Genename"
+res$entrez <- mapIds(org.Hs.eg.db,
+       keys=rownames(res), # current ids
+       keytype= "ENSEMBL", #current id format
+       column="ENTREZID") # the new format I want to map#Entrezid
+
+
+```
+
+```{r}
+write.csv(res, file="my_results_annotated.csv")
+```
+
+>Q11. Run the mapIds() function two more times to add the Entrez ID and UniProt accession and GENENAME as new columns called res$entrez, res$uniprot and res$genename.
