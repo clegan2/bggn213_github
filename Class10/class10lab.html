@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Claire Egan">
+
+<title>Class 10 Halloween Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="class10lab_files/libs/clipboard/clipboard.min.js"></script>
+<script src="class10lab_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="class10lab_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="class10lab_files/libs/quarto-html/popper.min.js"></script>
+<script src="class10lab_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="class10lab_files/libs/quarto-html/anchor.min.js"></script>
+<link href="class10lab_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="class10lab_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="class10lab_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="class10lab_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="class10lab_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Class 10 Halloween Lab</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Claire Egan </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>##Background ##Data Import</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(<span class="st">"candy-data.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                competitorname chocolate fruity caramel peanutyalmondy nougat
+1                    100 Grand         1      0       1              0      0
+2                 3 Musketeers         1      0       0              0      1
+3                     One dime         0      0       0              0      0
+4                  One quarter         0      0       0              0      0
+5                    Air Heads         0      1       0              0      0
+6                   Almond Joy         1      0       0              1      0
+7                    Baby Ruth         1      0       1              1      1
+8           Boston Baked Beans         0      0       0              1      0
+9                   Candy Corn         0      0       0              0      0
+10          Caramel Apple Pops         0      1       1              0      0
+11             Charleston Chew         1      0       0              0      1
+12  Chewey Lemonhead Fruit Mix         0      1       0              0      0
+13                    Chiclets         0      1       0              0      0
+14                        Dots         0      1       0              0      0
+15                    Dum Dums         0      1       0              0      0
+16                 Fruit Chews         0      1       0              0      0
+17                     Fun Dip         0      1       0              0      0
+18                  Gobstopper         0      1       0              0      0
+19           Haribo Gold Bears         0      1       0              0      0
+20           Haribo Happy Cola         0      0       0              0      0
+21           Haribo Sour Bears         0      1       0              0      0
+22          Haribo Twin Snakes         0      1       0              0      0
+23            Hershey's Kisses         1      0       0              0      0
+24           Hershey's Krackel         1      0       0              0      0
+25    Hershey's Milk Chocolate         1      0       0              0      0
+26      Hershey's Special Dark         1      0       0              0      0
+27                  Jawbusters         0      1       0              0      0
+28                Junior Mints         1      0       0              0      0
+29                     Kit Kat         1      0       0              0      0
+30                 Laffy Taffy         0      1       0              0      0
+31                   Lemonhead         0      1       0              0      0
+32 Lifesavers big ring gummies         0      1       0              0      0
+33         Peanut butter M&amp;M's         1      0       0              1      0
+34                       M&amp;M's         1      0       0              0      0
+35                  Mike &amp; Ike         0      1       0              0      0
+36                   Milk Duds         1      0       1              0      0
+37                   Milky Way         1      0       1              0      1
+38          Milky Way Midnight         1      0       1              0      1
+39    Milky Way Simply Caramel         1      0       1              0      0
+40                      Mounds         1      0       0              0      0
+41                 Mr Good Bar         1      0       0              1      0
+42                       Nerds         0      1       0              0      0
+43         Nestle Butterfinger         1      0       0              1      0
+44               Nestle Crunch         1      0       0              0      0
+45                   Nik L Nip         0      1       0              0      0
+46                 Now &amp; Later         0      1       0              0      0
+47                      Payday         0      0       0              1      1
+48                 Peanut M&amp;Ms         1      0       0              1      0
+49                Pixie Sticks         0      0       0              0      0
+50                   Pop Rocks         0      1       0              0      0
+51                   Red vines         0      1       0              0      0
+52          Reese's Miniatures         1      0       0              1      0
+53   Reese's Peanut Butter cup         1      0       0              1      0
+54              Reese's pieces         1      0       0              1      0
+55 Reese's stuffed with pieces         1      0       0              1      0
+56                    Ring pop         0      1       0              0      0
+57                        Rolo         1      0       1              0      0
+58           Root Beer Barrels         0      0       0              0      0
+59                       Runts         0      1       0              0      0
+60                     Sixlets         1      0       0              0      0
+61           Skittles original         0      1       0              0      0
+62          Skittles wildberry         0      1       0              0      0
+63             Nestle Smarties         1      0       0              0      0
+64              Smarties candy         0      1       0              0      0
+65                    Snickers         1      0       1              1      1
+66            Snickers Crisper         1      0       1              1      0
+67             Sour Patch Kids         0      1       0              0      0
+68       Sour Patch Tricksters         0      1       0              0      0
+69                   Starburst         0      1       0              0      0
+70         Strawberry bon bons         0      1       0              0      0
+71                Sugar Babies         0      0       1              0      0
+72                 Sugar Daddy         0      0       1              0      0
+73                Super Bubble         0      1       0              0      0
+74                Swedish Fish         0      1       0              0      0
+75                 Tootsie Pop         1      1       0              0      0
+76        Tootsie Roll Juniors         1      0       0              0      0
+77        Tootsie Roll Midgies         1      0       0              0      0
+78     Tootsie Roll Snack Bars         1      0       0              0      0
+79           Trolli Sour Bites         0      1       0              0      0
+80                        Twix         1      0       1              0      0
+81                   Twizzlers         0      1       0              0      0
+82                    Warheads         0      1       0              0      0
+83        Welch's Fruit Snacks         0      1       0              0      0
+84  Werther's Original Caramel         0      0       1              0      0
+85                    Whoppers         1      0       0              0      0
+   crispedricewafer hard bar pluribus sugarpercent pricepercent winpercent
+1                 1    0   1        0        0.732        0.860   66.97173
+2                 0    0   1        0        0.604        0.511   67.60294
+3                 0    0   0        0        0.011        0.116   32.26109
+4                 0    0   0        0        0.011        0.511   46.11650
+5                 0    0   0        0        0.906        0.511   52.34146
+6                 0    0   1        0        0.465        0.767   50.34755
+7                 0    0   1        0        0.604        0.767   56.91455
+8                 0    0   0        1        0.313        0.511   23.41782
+9                 0    0   0        1        0.906        0.325   38.01096
+10                0    0   0        0        0.604        0.325   34.51768
+11                0    0   1        0        0.604        0.511   38.97504
+12                0    0   0        1        0.732        0.511   36.01763
+13                0    0   0        1        0.046        0.325   24.52499
+14                0    0   0        1        0.732        0.511   42.27208
+15                0    1   0        0        0.732        0.034   39.46056
+16                0    0   0        1        0.127        0.034   43.08892
+17                0    1   0        0        0.732        0.325   39.18550
+18                0    1   0        1        0.906        0.453   46.78335
+19                0    0   0        1        0.465        0.465   57.11974
+20                0    0   0        1        0.465        0.465   34.15896
+21                0    0   0        1        0.465        0.465   51.41243
+22                0    0   0        1        0.465        0.465   42.17877
+23                0    0   0        1        0.127        0.093   55.37545
+24                1    0   1        0        0.430        0.918   62.28448
+25                0    0   1        0        0.430        0.918   56.49050
+26                0    0   1        0        0.430        0.918   59.23612
+27                0    1   0        1        0.093        0.511   28.12744
+28                0    0   0        1        0.197        0.511   57.21925
+29                1    0   1        0        0.313        0.511   76.76860
+30                0    0   0        0        0.220        0.116   41.38956
+31                0    1   0        0        0.046        0.104   39.14106
+32                0    0   0        0        0.267        0.279   52.91139
+33                0    0   0        1        0.825        0.651   71.46505
+34                0    0   0        1        0.825        0.651   66.57458
+35                0    0   0        1        0.872        0.325   46.41172
+36                0    0   0        1        0.302        0.511   55.06407
+37                0    0   1        0        0.604        0.651   73.09956
+38                0    0   1        0        0.732        0.441   60.80070
+39                0    0   1        0        0.965        0.860   64.35334
+40                0    0   1        0        0.313        0.860   47.82975
+41                0    0   1        0        0.313        0.918   54.52645
+42                0    1   0        1        0.848        0.325   55.35405
+43                0    0   1        0        0.604        0.767   70.73564
+44                1    0   1        0        0.313        0.767   66.47068
+45                0    0   0        1        0.197        0.976   22.44534
+46                0    0   0        1        0.220        0.325   39.44680
+47                0    0   1        0        0.465        0.767   46.29660
+48                0    0   0        1        0.593        0.651   69.48379
+49                0    0   0        1        0.093        0.023   37.72234
+50                0    1   0        1        0.604        0.837   41.26551
+51                0    0   0        1        0.581        0.116   37.34852
+52                0    0   0        0        0.034        0.279   81.86626
+53                0    0   0        0        0.720        0.651   84.18029
+54                0    0   0        1        0.406        0.651   73.43499
+55                0    0   0        0        0.988        0.651   72.88790
+56                0    1   0        0        0.732        0.965   35.29076
+57                0    0   0        1        0.860        0.860   65.71629
+58                0    1   0        1        0.732        0.069   29.70369
+59                0    1   0        1        0.872        0.279   42.84914
+60                0    0   0        1        0.220        0.081   34.72200
+61                0    0   0        1        0.941        0.220   63.08514
+62                0    0   0        1        0.941        0.220   55.10370
+63                0    0   0        1        0.267        0.976   37.88719
+64                0    1   0        1        0.267        0.116   45.99583
+65                0    0   1        0        0.546        0.651   76.67378
+66                1    0   1        0        0.604        0.651   59.52925
+67                0    0   0        1        0.069        0.116   59.86400
+68                0    0   0        1        0.069        0.116   52.82595
+69                0    0   0        1        0.151        0.220   67.03763
+70                0    1   0        1        0.569        0.058   34.57899
+71                0    0   0        1        0.965        0.767   33.43755
+72                0    0   0        0        0.418        0.325   32.23100
+73                0    0   0        0        0.162        0.116   27.30386
+74                0    0   0        1        0.604        0.755   54.86111
+75                0    1   0        0        0.604        0.325   48.98265
+76                0    0   0        0        0.313        0.511   43.06890
+77                0    0   0        1        0.174        0.011   45.73675
+78                0    0   1        0        0.465        0.325   49.65350
+79                0    0   0        1        0.313        0.255   47.17323
+80                1    0   1        0        0.546        0.906   81.64291
+81                0    0   0        0        0.220        0.116   45.46628
+82                0    1   0        0        0.093        0.116   39.01190
+83                0    0   0        1        0.313        0.313   44.37552
+84                0    1   0        0        0.186        0.267   41.90431
+85                1    0   0        1        0.872        0.848   49.52411</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>candy_file <span class="ot">&lt;-</span> <span class="st">"candy-data.csv"</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>candy <span class="ot">=</span> <span class="fu">read.csv</span>(candy_file, <span class="at">row.names=</span><span class="dv">1</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(candy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             chocolate fruity caramel peanutyalmondy nougat crispedricewafer
+100 Grand            1      0       1              0      0                1
+3 Musketeers         1      0       0              0      1                0
+One dime             0      0       0              0      0                0
+One quarter          0      0       0              0      0                0
+Air Heads            0      1       0              0      0                0
+Almond Joy           1      0       0              1      0                0
+             hard bar pluribus sugarpercent pricepercent winpercent
+100 Grand       0   1        0        0.732        0.860   66.97173
+3 Musketeers    0   1        0        0.604        0.511   67.60294
+One dime        0   0        0        0.011        0.116   32.26109
+One quarter     0   0        0        0.011        0.511   46.11650
+Air Heads       0   0        0        0.906        0.511   52.34146
+Almond Joy      0   1        0        0.465        0.767   50.34755</code></pre>
+</div>
+</div>
+<p>##Exploratory analysis</p>
+<blockquote class="blockquote">
+<p>Q1. How many different candy types are in this dataset?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(candy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 85 12</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(candy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 85</code></pre>
+</div>
+</div>
+<p>There are 85 rows, so there are 85 types of cany in the dataset.</p>
+<blockquote class="blockquote">
+<p>Q2. How many fruity candy types are in the dataset?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(candy<span class="sc">$</span>fruity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 38</code></pre>
+</div>
+</div>
+<p>38 fruity candy types are in the dataset</p>
+<p>What is your favorite candy?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>candy[<span class="st">"Twix"</span>, ]<span class="sc">$</span>winpercent</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 81.64291</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'dplyr'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:stats':
+
+    filter, lag</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>candy <span class="sc">|&gt;</span> </span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">row.names</span>(candy)<span class="sc">==</span><span class="st">"Twix"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(winpercent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     winpercent
+Twix   81.64291</code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q3. What is your favorite candy (other than Twix) in the dataset and what is it’s winpercent value?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>candy[<span class="st">"Snickers"</span>, ]<span class="sc">$</span>winpercent</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 76.67378</code></pre>
+</div>
+</div>
+<p>One of my favorites is Snickers, and the winpercent is 76.67%</p>
+<blockquote class="blockquote">
+<p>Q4. What is the winpercent value for “Kit Kat”?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>candy[<span class="st">"Kit Kat"</span>, ]<span class="sc">$</span>winpercent</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 76.7686</code></pre>
+</div>
+</div>
+<p>The winpercent for Kit Kat is 76.77% &gt;Q5. What is the winpercent value for “Tootsie Roll Snack Bars”?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>candy[<span class="st">"Tootsie Roll Snack Bars"</span>, ]<span class="sc">$</span>winpercent</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 49.6535</code></pre>
+</div>
+</div>
+<p>The win for Tootsie rolls is 49.65%</p>
+<p>Skimmr::Skim Factor</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"skimr"</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">skim</span>(candy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Data summary</caption>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;">candy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Number of rows</td>
+<td style="text-align: left;">85</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Number of columns</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">_______________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Column type frequency:</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">numeric</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">________________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Group variables</td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variable type: numeric</strong></p>
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">skim_variable</th>
+<th style="text-align: right;">n_missing</th>
+<th style="text-align: right;">complete_rate</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">sd</th>
+<th style="text-align: right;">p0</th>
+<th style="text-align: right;">p25</th>
+<th style="text-align: right;">p50</th>
+<th style="text-align: right;">p75</th>
+<th style="text-align: right;">p100</th>
+<th style="text-align: left;">hist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">chocolate</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▆</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fruity</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▆</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">caramel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▂</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">peanutyalmondy</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▂</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">nougat</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">crispedricewafer</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">hard</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▂</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bar</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▂</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pluribus</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▇</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sugarpercent</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">▇▇▇▇▆</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pricepercent</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: left;">▇▇▇▇▆</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">winpercent</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">50.32</td>
+<td style="text-align: right;">14.71</td>
+<td style="text-align: right;">22.45</td>
+<td style="text-align: right;">39.14</td>
+<td style="text-align: right;">47.83</td>
+<td style="text-align: right;">59.86</td>
+<td style="text-align: right;">84.18</td>
+<td style="text-align: left;">▃▇▆▅▂</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>From your use of the skim() function use the output to answer the following:</p>
+<blockquote class="blockquote">
+<p>Q6. Is there any variable/column that looks to be on a different scale to the majority of the other columns in the dataset?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>skimr<span class="sc">::</span><span class="fu">skim</span>(candy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Data summary</caption>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;">candy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Number of rows</td>
+<td style="text-align: left;">85</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Number of columns</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">_______________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Column type frequency:</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">numeric</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">________________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Group variables</td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variable type: numeric</strong></p>
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">skim_variable</th>
+<th style="text-align: right;">n_missing</th>
+<th style="text-align: right;">complete_rate</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">sd</th>
+<th style="text-align: right;">p0</th>
+<th style="text-align: right;">p25</th>
+<th style="text-align: right;">p50</th>
+<th style="text-align: right;">p75</th>
+<th style="text-align: right;">p100</th>
+<th style="text-align: left;">hist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">chocolate</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▆</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fruity</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▆</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">caramel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▂</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">peanutyalmondy</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▂</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">nougat</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">crispedricewafer</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">hard</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▂</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bar</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▂</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pluribus</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: left;">▇▁▁▁▇</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sugarpercent</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">▇▇▇▇▆</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pricepercent</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: left;">▇▇▇▇▆</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">winpercent</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">50.32</td>
+<td style="text-align: right;">14.71</td>
+<td style="text-align: right;">22.45</td>
+<td style="text-align: right;">39.14</td>
+<td style="text-align: right;">47.83</td>
+<td style="text-align: right;">59.86</td>
+<td style="text-align: right;">84.18</td>
+<td style="text-align: left;">▃▇▆▅▂</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The winpercent row is on a different scale. All the other scales are 0-1, but the winpercent scale is 1-100%. &gt;Q7. What do you think a zero and one represent for the candy$chocolate column?</p>
+<p>I think a 1 in the candy$chocolate means that the candy contains chocolate, and a 0 means it does not contain chocolate.</p>
+<blockquote class="blockquote">
+<p>Q8. Plot a histogram of winpercent values using both base R and ggplot2.</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(candy<span class="sc">$</span>winpercent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Here is a histogram using base R</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(candy, <span class="fu">aes</span>(<span class="at">x =</span> winpercent)) <span class="sc">+</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">10</span>, <span class="at">fill=</span><span class="st">"pink"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Here is a histogram using ggoplot. &gt;Q9. Is the distribution of winpercent values symmetrical?</p>
+<p>No, the distribution of winpercent values is asymmentrical.</p>
+<blockquote class="blockquote">
+<p>Q10. Is the center of the distribution above or below 50%?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(candy<span class="sc">$</span>winpercent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 50.31676</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(candy<span class="sc">$</span>winpercent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  22.45   39.14   47.83   50.32   59.86   84.18 </code></pre>
+</div>
+</div>
+<p>The mean is above 50% (50.32%), but the median is below 50% (47.83%), so this answer depends on how you define the center.</p>
+<blockquote class="blockquote">
+<p>Q11. On average is chocolate candy higher or lower ranked than fruit candy?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>choc.inds <span class="ot">&lt;-</span> <span class="fu">as.logical</span>(candy<span class="sc">$</span>chocolate)</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>candy[choc.inds,]<span class="sc">$</span>winpercent</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 66.97173 67.60294 50.34755 56.91455 38.97504 55.37545 62.28448 56.49050
+ [9] 59.23612 57.21925 76.76860 71.46505 66.57458 55.06407 73.09956 60.80070
+[17] 64.35334 47.82975 54.52645 70.73564 66.47068 69.48379 81.86626 84.18029
+[25] 73.43499 72.88790 65.71629 34.72200 37.88719 76.67378 59.52925 48.98265
+[33] 43.06890 45.73675 49.65350 81.64291 49.52411</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>chocolate<span class="ot">&lt;-</span> candy<span class="sc">$</span>winpercent[<span class="fu">as.logical</span>(candy<span class="sc">$</span>chocolate)]</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>fruity <span class="ot">&lt;-</span> candy<span class="sc">$</span>winpercent[<span class="fu">as.logical</span>(candy<span class="sc">$</span>fruity)]</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(chocolate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 60.92153</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(fruity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 44.11974</code></pre>
+</div>
+</div>
+<p>On average, the chocolate candy is higher ranked than the fruity candy, with a mean winpercent of 60.92%. The fruity candy has a mean winrate of 44.11% &gt;Q12. Is this difference statistically significant?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(chocolate,fruity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  chocolate and fruity
+t = 6.2582, df = 68.882, p-value = 2.871e-08
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ 11.44563 22.15795
+sample estimates:
+mean of x mean of y 
+ 60.92153  44.11974 </code></pre>
+</div>
+</div>
+<p>Yes, the difference is significant. The p-value is 2.87e-08, which is very small.</p>
+<blockquote class="blockquote">
+<p>Q13. What are the five least liked candy types in this set?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(candy[<span class="fu">order</span>(candy<span class="sc">$</span>winpercent),], <span class="at">n=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                   chocolate fruity caramel peanutyalmondy nougat
+Nik L Nip                  0      1       0              0      0
+Boston Baked Beans         0      0       0              1      0
+Chiclets                   0      1       0              0      0
+Super Bubble               0      1       0              0      0
+Jawbusters                 0      1       0              0      0
+                   crispedricewafer hard bar pluribus sugarpercent pricepercent
+Nik L Nip                         0    0   0        1        0.197        0.976
+Boston Baked Beans                0    0   0        1        0.313        0.511
+Chiclets                          0    0   0        1        0.046        0.325
+Super Bubble                      0    0   0        0        0.162        0.116
+Jawbusters                        0    1   0        1        0.093        0.511
+                   winpercent
+Nik L Nip            22.44534
+Boston Baked Beans   23.41782
+Chiclets             24.52499
+Super Bubble         27.30386
+Jawbusters           28.12744</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>candy <span class="sc">|&gt;</span> <span class="fu">arrange</span>(winpercent) <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                   chocolate fruity caramel peanutyalmondy nougat
+Nik L Nip                  0      1       0              0      0
+Boston Baked Beans         0      0       0              1      0
+Chiclets                   0      1       0              0      0
+Super Bubble               0      1       0              0      0
+Jawbusters                 0      1       0              0      0
+                   crispedricewafer hard bar pluribus sugarpercent pricepercent
+Nik L Nip                         0    0   0        1        0.197        0.976
+Boston Baked Beans                0    0   0        1        0.313        0.511
+Chiclets                          0    0   0        1        0.046        0.325
+Super Bubble                      0    0   0        0        0.162        0.116
+Jawbusters                        0    1   0        1        0.093        0.511
+                   winpercent
+Nik L Nip            22.44534
+Boston Baked Beans   23.41782
+Chiclets             24.52499
+Super Bubble         27.30386
+Jawbusters           28.12744</code></pre>
+</div>
+</div>
+<p>The five least liked candy sets are Nik L Nip, Boston Baked Beans, Chiclets, Super Bubble, and Jawbusters.</p>
+<blockquote class="blockquote">
+<p>Q14. What are the top 5 all time favorite candy types out of this set?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(candy[<span class="fu">order</span>(candy<span class="sc">$</span>winpercent),], <span class="at">n=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                   chocolate fruity caramel peanutyalmondy nougat
+Nik L Nip                  0      1       0              0      0
+Boston Baked Beans         0      0       0              1      0
+Chiclets                   0      1       0              0      0
+Super Bubble               0      1       0              0      0
+Jawbusters                 0      1       0              0      0
+                   crispedricewafer hard bar pluribus sugarpercent pricepercent
+Nik L Nip                         0    0   0        1        0.197        0.976
+Boston Baked Beans                0    0   0        1        0.313        0.511
+Chiclets                          0    0   0        1        0.046        0.325
+Super Bubble                      0    0   0        0        0.162        0.116
+Jawbusters                        0    1   0        1        0.093        0.511
+                   winpercent
+Nik L Nip            22.44534
+Boston Baked Beans   23.41782
+Chiclets             24.52499
+Super Bubble         27.30386
+Jawbusters           28.12744</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>candy <span class="sc">|&gt;</span> <span class="fu">arrange</span>(winpercent) <span class="sc">|&gt;</span> <span class="fu">tail</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                          chocolate fruity caramel peanutyalmondy nougat
+Snickers                          1      0       1              1      1
+Kit Kat                           1      0       0              0      0
+Twix                              1      0       1              0      0
+Reese's Miniatures                1      0       0              1      0
+Reese's Peanut Butter cup         1      0       0              1      0
+                          crispedricewafer hard bar pluribus sugarpercent
+Snickers                                 0    0   1        0        0.546
+Kit Kat                                  1    0   1        0        0.313
+Twix                                     1    0   1        0        0.546
+Reese's Miniatures                       0    0   0        0        0.034
+Reese's Peanut Butter cup                0    0   0        0        0.720
+                          pricepercent winpercent
+Snickers                         0.651   76.67378
+Kit Kat                          0.511   76.76860
+Twix                             0.906   81.64291
+Reese's Miniatures               0.279   81.86626
+Reese's Peanut Butter cup        0.651   84.18029</code></pre>
+</div>
+</div>
+<p>The top five are Reese’s Peanut Butter cup, Reese’s miniatures, Twix, Kit Kat, and Snickers. ##Some interesting Plots &gt;Q15. Make a first barplot of candy ranking based on winpercent values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(candy) <span class="sc">+</span> </span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x=</span>winpercent, <span class="fu">rownames</span>(candy)) <span class="sc">+</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q16. This is quite ugly, use the reorder() function to get the bars sorted by winpercent?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(candy) <span class="sc">+</span> </span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x=</span>winpercent, <span class="fu">reorder</span>(<span class="fu">rownames</span>(candy), winpercent)) <span class="sc">+</span></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Adding in color</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>my_cols<span class="ot">=</span><span class="fu">rep</span>(<span class="st">"black"</span>, <span class="fu">nrow</span>(candy))</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>my_cols[<span class="fu">as.logical</span>(candy<span class="sc">$</span>chocolate)] <span class="ot">=</span> <span class="st">"chocolate"</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>my_cols[<span class="fu">as.logical</span>(candy<span class="sc">$</span>bar)] <span class="ot">=</span> <span class="st">"brown"</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>my_cols[<span class="fu">as.logical</span>(candy<span class="sc">$</span>fruity)] <span class="ot">=</span> <span class="st">"red"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(candy) <span class="sc">+</span> </span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(winpercent, <span class="fu">reorder</span>(<span class="fu">rownames</span>(candy),winpercent)) <span class="sc">+</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill=</span>my_cols) <span class="sc">+</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Now, for the first time, using this plot we can answer questions like:</p>
+<blockquote class="blockquote">
+<p>Q17. What is the worst ranked chocolate candy?</p>
+</blockquote>
+<p>Sixlets is the worst ranked chocolate candy.</p>
+<blockquote class="blockquote">
+<p>Q18. What is the best ranked fruity candy?</p>
+</blockquote>
+<p>The best ranked fruit candy is Starbursts.</p>
+<p>Taking a look at Pricepercent</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="co"># How about a plot of win vs price</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(candy) <span class="sc">+</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x=</span>winpercent, <span class="at">y=</span>pricepercent, <span class="at">label=</span><span class="fu">rownames</span>(candy)) <span class="sc">+</span></span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">col=</span>my_cols) <span class="sc">+</span> </span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="at">col=</span>my_cols, <span class="at">size=</span><span class="fl">3.3</span>, <span class="at">max.overlaps =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q19. Which candy type is the highest ranked in terms of winpercent for the least money - i.e.&nbsp;offers the most bang for your buck?</p>
+</blockquote>
+<p>Reese’s miniatures have the best ranking of winpercent to pricepercent.</p>
+<blockquote class="blockquote">
+<p>Q20. What are the top 5 most expensive candy types in the dataset and of these which is the least popular?</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(candy[<span class="fu">order</span>(candy<span class="sc">$</span>pricepercent),], <span class="at">n=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                     chocolate fruity caramel peanutyalmondy nougat
+Tootsie Roll Midgies         1      0       0              0      0
+Pixie Sticks                 0      0       0              0      0
+Dum Dums                     0      1       0              0      0
+Fruit Chews                  0      1       0              0      0
+Strawberry bon bons          0      1       0              0      0
+                     crispedricewafer hard bar pluribus sugarpercent
+Tootsie Roll Midgies                0    0   0        1        0.174
+Pixie Sticks                        0    0   0        1        0.093
+Dum Dums                            0    1   0        0        0.732
+Fruit Chews                         0    0   0        1        0.127
+Strawberry bon bons                 0    1   0        1        0.569
+                     pricepercent winpercent
+Tootsie Roll Midgies        0.011   45.73675
+Pixie Sticks                0.023   37.72234
+Dum Dums                    0.034   39.46056
+Fruit Chews                 0.034   43.08892
+Strawberry bon bons         0.058   34.57899</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>candy <span class="sc">|&gt;</span> <span class="fu">arrange</span>(pricepercent) <span class="sc">|&gt;</span> <span class="fu">tail</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                       chocolate fruity caramel peanutyalmondy nougat
+Hershey's Special Dark         1      0       0              0      0
+Mr Good Bar                    1      0       0              1      0
+Ring pop                       0      1       0              0      0
+Nik L Nip                      0      1       0              0      0
+Nestle Smarties                1      0       0              0      0
+                       crispedricewafer hard bar pluribus sugarpercent
+Hershey's Special Dark                0    0   1        0        0.430
+Mr Good Bar                           0    0   1        0        0.313
+Ring pop                              0    1   0        0        0.732
+Nik L Nip                             0    0   0        1        0.197
+Nestle Smarties                       0    0   0        1        0.267
+                       pricepercent winpercent
+Hershey's Special Dark        0.918   59.23612
+Mr Good Bar                   0.918   54.52645
+Ring pop                      0.965   35.29076
+Nik L Nip                     0.976   22.44534
+Nestle Smarties               0.976   37.88719</code></pre>
+</div>
+</div>
+<p>The five most expensive are Nestle Smarties, Nik L Nip, Ring Pop, Mr.&nbsp;Goodbar, and Hershey’s Special Dark. The least popular of these is Nik L Nip.</p>
+<p>##Correlation Analysis</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>corrplot 0.95 loaded</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>cij <span class="ot">&lt;-</span> <span class="fu">cor</span>(candy)</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(cij)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>cij</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                  chocolate      fruity     caramel peanutyalmondy      nougat
+chocolate         1.0000000 -0.74172106  0.24987535     0.37782357  0.25489183
+fruity           -0.7417211  1.00000000 -0.33548538    -0.39928014 -0.26936712
+caramel           0.2498753 -0.33548538  1.00000000     0.05935614  0.32849280
+peanutyalmondy    0.3778236 -0.39928014  0.05935614     1.00000000  0.21311310
+nougat            0.2548918 -0.26936712  0.32849280     0.21311310  1.00000000
+crispedricewafer  0.3412098 -0.26936712  0.21311310    -0.01764631 -0.08974359
+hard             -0.3441769  0.39067750 -0.12235513    -0.20555661 -0.13867505
+bar               0.5974211 -0.51506558  0.33396002     0.26041960  0.52297636
+pluribus         -0.3396752  0.29972522 -0.26958501    -0.20610932 -0.31033884
+sugarpercent      0.1041691 -0.03439296  0.22193335     0.08788927  0.12308135
+pricepercent      0.5046754 -0.43096853  0.25432709     0.30915323  0.15319643
+winpercent        0.6365167 -0.38093814  0.21341630     0.40619220  0.19937530
+                 crispedricewafer        hard         bar    pluribus
+chocolate              0.34120978 -0.34417691  0.59742114 -0.33967519
+fruity                -0.26936712  0.39067750 -0.51506558  0.29972522
+caramel                0.21311310 -0.12235513  0.33396002 -0.26958501
+peanutyalmondy        -0.01764631 -0.20555661  0.26041960 -0.20610932
+nougat                -0.08974359 -0.13867505  0.52297636 -0.31033884
+crispedricewafer       1.00000000 -0.13867505  0.42375093 -0.22469338
+hard                  -0.13867505  1.00000000 -0.26516504  0.01453172
+bar                    0.42375093 -0.26516504  1.00000000 -0.59340892
+pluribus              -0.22469338  0.01453172 -0.59340892  1.00000000
+sugarpercent           0.06994969  0.09180975  0.09998516  0.04552282
+pricepercent           0.32826539 -0.24436534  0.51840654 -0.22079363
+winpercent             0.32467965 -0.31038158  0.42992933 -0.24744787
+                 sugarpercent pricepercent winpercent
+chocolate          0.10416906    0.5046754  0.6365167
+fruity            -0.03439296   -0.4309685 -0.3809381
+caramel            0.22193335    0.2543271  0.2134163
+peanutyalmondy     0.08788927    0.3091532  0.4061922
+nougat             0.12308135    0.1531964  0.1993753
+crispedricewafer   0.06994969    0.3282654  0.3246797
+hard               0.09180975   -0.2443653 -0.3103816
+bar                0.09998516    0.5184065  0.4299293
+pluribus           0.04552282   -0.2207936 -0.2474479
+sugarpercent       1.00000000    0.3297064  0.2291507
+pricepercent       0.32970639    1.0000000  0.3453254
+winpercent         0.22915066    0.3453254  1.0000000</code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q22. Examining this plot what two variables are anti-correlated (i.e.&nbsp;have minus values)?</p>
+</blockquote>
+<p>Chocolatey and fruity are anticorrelated, with minus values. Pluribus and bars are also negatively correlated.</p>
+<blockquote class="blockquote">
+<p>Q23. Use your corrplot result to make a prediction: which variables do you expect will have the largest contributions (i.e.&nbsp;loadings) to PC1 (i.e., drive the most separation between candies along the first principal component)?</p>
+</blockquote>
+<p>I think the chocolatey and fruity variables will have the largest contribution to PC1.</p>
+<p>##Principal component analysis</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(candy, <span class="at">scale=</span>T)</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(pca)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Importance of components:
+                          PC1    PC2    PC3     PC4    PC5     PC6     PC7
+Standard deviation     2.0788 1.1378 1.1092 1.07533 0.9518 0.81923 0.81530
+Proportion of Variance 0.3601 0.1079 0.1025 0.09636 0.0755 0.05593 0.05539
+Cumulative Proportion  0.3601 0.4680 0.5705 0.66688 0.7424 0.79830 0.85369
+                           PC8     PC9    PC10    PC11    PC12
+Standard deviation     0.74530 0.67824 0.62349 0.43974 0.39760
+Proportion of Variance 0.04629 0.03833 0.03239 0.01611 0.01317
+Cumulative Proportion  0.89998 0.93832 0.97071 0.98683 1.00000</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pca<span class="sc">$</span>x) <span class="sc">+</span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(PC1, PC2, <span class="at">labels=</span><span class="fu">row.names</span>(pca<span class="sc">$</span>x)) <span class="sc">+</span></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">col=</span>my_cols)<span class="sc">+</span></span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="at">col=</span>my_cols)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make a new data-frame with our PCA results and candy data</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>my_data <span class="ot">&lt;-</span> <span class="fu">cbind</span>(candy, pca<span class="sc">$</span>x)</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>my_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                            chocolate fruity caramel peanutyalmondy nougat
+100 Grand                           1      0       1              0      0
+3 Musketeers                        1      0       0              0      1
+One dime                            0      0       0              0      0
+One quarter                         0      0       0              0      0
+Air Heads                           0      1       0              0      0
+Almond Joy                          1      0       0              1      0
+Baby Ruth                           1      0       1              1      1
+Boston Baked Beans                  0      0       0              1      0
+Candy Corn                          0      0       0              0      0
+Caramel Apple Pops                  0      1       1              0      0
+Charleston Chew                     1      0       0              0      1
+Chewey Lemonhead Fruit Mix          0      1       0              0      0
+Chiclets                            0      1       0              0      0
+Dots                                0      1       0              0      0
+Dum Dums                            0      1       0              0      0
+Fruit Chews                         0      1       0              0      0
+Fun Dip                             0      1       0              0      0
+Gobstopper                          0      1       0              0      0
+Haribo Gold Bears                   0      1       0              0      0
+Haribo Happy Cola                   0      0       0              0      0
+Haribo Sour Bears                   0      1       0              0      0
+Haribo Twin Snakes                  0      1       0              0      0
+Hershey's Kisses                    1      0       0              0      0
+Hershey's Krackel                   1      0       0              0      0
+Hershey's Milk Chocolate            1      0       0              0      0
+Hershey's Special Dark              1      0       0              0      0
+Jawbusters                          0      1       0              0      0
+Junior Mints                        1      0       0              0      0
+Kit Kat                             1      0       0              0      0
+Laffy Taffy                         0      1       0              0      0
+Lemonhead                           0      1       0              0      0
+Lifesavers big ring gummies         0      1       0              0      0
+Peanut butter M&amp;M's                 1      0       0              1      0
+M&amp;M's                               1      0       0              0      0
+Mike &amp; Ike                          0      1       0              0      0
+Milk Duds                           1      0       1              0      0
+Milky Way                           1      0       1              0      1
+Milky Way Midnight                  1      0       1              0      1
+Milky Way Simply Caramel            1      0       1              0      0
+Mounds                              1      0       0              0      0
+Mr Good Bar                         1      0       0              1      0
+Nerds                               0      1       0              0      0
+Nestle Butterfinger                 1      0       0              1      0
+Nestle Crunch                       1      0       0              0      0
+Nik L Nip                           0      1       0              0      0
+Now &amp; Later                         0      1       0              0      0
+Payday                              0      0       0              1      1
+Peanut M&amp;Ms                         1      0       0              1      0
+Pixie Sticks                        0      0       0              0      0
+Pop Rocks                           0      1       0              0      0
+Red vines                           0      1       0              0      0
+Reese's Miniatures                  1      0       0              1      0
+Reese's Peanut Butter cup           1      0       0              1      0
+Reese's pieces                      1      0       0              1      0
+Reese's stuffed with pieces         1      0       0              1      0
+Ring pop                            0      1       0              0      0
+Rolo                                1      0       1              0      0
+Root Beer Barrels                   0      0       0              0      0
+Runts                               0      1       0              0      0
+Sixlets                             1      0       0              0      0
+Skittles original                   0      1       0              0      0
+Skittles wildberry                  0      1       0              0      0
+Nestle Smarties                     1      0       0              0      0
+Smarties candy                      0      1       0              0      0
+Snickers                            1      0       1              1      1
+Snickers Crisper                    1      0       1              1      0
+Sour Patch Kids                     0      1       0              0      0
+Sour Patch Tricksters               0      1       0              0      0
+Starburst                           0      1       0              0      0
+Strawberry bon bons                 0      1       0              0      0
+Sugar Babies                        0      0       1              0      0
+Sugar Daddy                         0      0       1              0      0
+Super Bubble                        0      1       0              0      0
+Swedish Fish                        0      1       0              0      0
+Tootsie Pop                         1      1       0              0      0
+Tootsie Roll Juniors                1      0       0              0      0
+Tootsie Roll Midgies                1      0       0              0      0
+Tootsie Roll Snack Bars             1      0       0              0      0
+Trolli Sour Bites                   0      1       0              0      0
+Twix                                1      0       1              0      0
+Twizzlers                           0      1       0              0      0
+Warheads                            0      1       0              0      0
+Welch's Fruit Snacks                0      1       0              0      0
+Werther's Original Caramel          0      0       1              0      0
+Whoppers                            1      0       0              0      0
+                            crispedricewafer hard bar pluribus sugarpercent
+100 Grand                                  1    0   1        0        0.732
+3 Musketeers                               0    0   1        0        0.604
+One dime                                   0    0   0        0        0.011
+One quarter                                0    0   0        0        0.011
+Air Heads                                  0    0   0        0        0.906
+Almond Joy                                 0    0   1        0        0.465
+Baby Ruth                                  0    0   1        0        0.604
+Boston Baked Beans                         0    0   0        1        0.313
+Candy Corn                                 0    0   0        1        0.906
+Caramel Apple Pops                         0    0   0        0        0.604
+Charleston Chew                            0    0   1        0        0.604
+Chewey Lemonhead Fruit Mix                 0    0   0        1        0.732
+Chiclets                                   0    0   0        1        0.046
+Dots                                       0    0   0        1        0.732
+Dum Dums                                   0    1   0        0        0.732
+Fruit Chews                                0    0   0        1        0.127
+Fun Dip                                    0    1   0        0        0.732
+Gobstopper                                 0    1   0        1        0.906
+Haribo Gold Bears                          0    0   0        1        0.465
+Haribo Happy Cola                          0    0   0        1        0.465
+Haribo Sour Bears                          0    0   0        1        0.465
+Haribo Twin Snakes                         0    0   0        1        0.465
+Hershey's Kisses                           0    0   0        1        0.127
+Hershey's Krackel                          1    0   1        0        0.430
+Hershey's Milk Chocolate                   0    0   1        0        0.430
+Hershey's Special Dark                     0    0   1        0        0.430
+Jawbusters                                 0    1   0        1        0.093
+Junior Mints                               0    0   0        1        0.197
+Kit Kat                                    1    0   1        0        0.313
+Laffy Taffy                                0    0   0        0        0.220
+Lemonhead                                  0    1   0        0        0.046
+Lifesavers big ring gummies                0    0   0        0        0.267
+Peanut butter M&amp;M's                        0    0   0        1        0.825
+M&amp;M's                                      0    0   0        1        0.825
+Mike &amp; Ike                                 0    0   0        1        0.872
+Milk Duds                                  0    0   0        1        0.302
+Milky Way                                  0    0   1        0        0.604
+Milky Way Midnight                         0    0   1        0        0.732
+Milky Way Simply Caramel                   0    0   1        0        0.965
+Mounds                                     0    0   1        0        0.313
+Mr Good Bar                                0    0   1        0        0.313
+Nerds                                      0    1   0        1        0.848
+Nestle Butterfinger                        0    0   1        0        0.604
+Nestle Crunch                              1    0   1        0        0.313
+Nik L Nip                                  0    0   0        1        0.197
+Now &amp; Later                                0    0   0        1        0.220
+Payday                                     0    0   1        0        0.465
+Peanut M&amp;Ms                                0    0   0        1        0.593
+Pixie Sticks                               0    0   0        1        0.093
+Pop Rocks                                  0    1   0        1        0.604
+Red vines                                  0    0   0        1        0.581
+Reese's Miniatures                         0    0   0        0        0.034
+Reese's Peanut Butter cup                  0    0   0        0        0.720
+Reese's pieces                             0    0   0        1        0.406
+Reese's stuffed with pieces                0    0   0        0        0.988
+Ring pop                                   0    1   0        0        0.732
+Rolo                                       0    0   0        1        0.860
+Root Beer Barrels                          0    1   0        1        0.732
+Runts                                      0    1   0        1        0.872
+Sixlets                                    0    0   0        1        0.220
+Skittles original                          0    0   0        1        0.941
+Skittles wildberry                         0    0   0        1        0.941
+Nestle Smarties                            0    0   0        1        0.267
+Smarties candy                             0    1   0        1        0.267
+Snickers                                   0    0   1        0        0.546
+Snickers Crisper                           1    0   1        0        0.604
+Sour Patch Kids                            0    0   0        1        0.069
+Sour Patch Tricksters                      0    0   0        1        0.069
+Starburst                                  0    0   0        1        0.151
+Strawberry bon bons                        0    1   0        1        0.569
+Sugar Babies                               0    0   0        1        0.965
+Sugar Daddy                                0    0   0        0        0.418
+Super Bubble                               0    0   0        0        0.162
+Swedish Fish                               0    0   0        1        0.604
+Tootsie Pop                                0    1   0        0        0.604
+Tootsie Roll Juniors                       0    0   0        0        0.313
+Tootsie Roll Midgies                       0    0   0        1        0.174
+Tootsie Roll Snack Bars                    0    0   1        0        0.465
+Trolli Sour Bites                          0    0   0        1        0.313
+Twix                                       1    0   1        0        0.546
+Twizzlers                                  0    0   0        0        0.220
+Warheads                                   0    1   0        0        0.093
+Welch's Fruit Snacks                       0    0   0        1        0.313
+Werther's Original Caramel                 0    1   0        0        0.186
+Whoppers                                   1    0   0        1        0.872
+                            pricepercent winpercent         PC1           PC2
+100 Grand                          0.860   66.97173 -3.81986175 -0.5935787670
+3 Musketeers                       0.511   67.60294 -2.79602364 -1.5196062111
+One dime                           0.116   32.26109  1.20258363  0.1718120657
+One quarter                        0.511   46.11650  0.44865378  0.4519735621
+Air Heads                          0.511   52.34146  0.70289922 -0.5731343263
+Almond Joy                         0.767   50.34755 -2.46833834  0.7035501120
+Baby Ruth                          0.767   56.91455 -4.10531223 -2.1000967736
+Boston Baked Beans                 0.511   23.41782  0.71385813  1.2098216537
+Candy Corn                         0.325   38.01096  1.01357204  0.2834319621
+Caramel Apple Pops                 0.325   34.51768  0.81049645 -1.6960889498
+Charleston Chew                    0.511   38.97504 -2.15436587 -1.9304213037
+Chewey Lemonhead Fruit Mix         0.511   36.01763  1.65268482  0.0726434944
+Chiclets                           0.325   24.52499  2.38180817  0.4430926071
+Dots                               0.511   42.27208  1.51249936  0.1623958592
+Dum Dums                           0.034   39.46056  2.14430933 -1.8388386160
+Fruit Chews                        0.034   43.08892  2.26133763  0.5818322520
+Fun Dip                            0.325   39.18550  1.82383348 -1.7828662094
+Gobstopper                         0.453   46.78335  1.96047812 -1.0584680267
+Haribo Gold Bears                  0.465   57.11974  1.33360746  0.5892699921
+Haribo Happy Cola                  0.465   34.15896  1.11167365  0.6257697808
+Haribo Sour Bears                  0.465   51.41243  1.46152952  0.5073691482
+Haribo Twin Snakes                 0.465   42.17877  1.66849016  0.3748646265
+Hershey's Kisses                   0.093   55.37545  0.37722675  1.5654519145
+Hershey's Krackel                  0.918   62.28448 -3.04788356  0.6850792787
+Hershey's Milk Chocolate           0.918   56.49050 -2.11696417  0.2504568891
+Hershey's Special Dark             0.918   59.23612 -2.17850376  0.2898570052
+Jawbusters                         0.511   28.12744  2.62491587 -0.6343671618
+Junior Mints                       0.511   57.21925 -0.16010610  1.6194428347
+Kit Kat                            0.511   76.76860 -2.87086546  0.9069655335
+Laffy Taffy                        0.116   41.38956  1.65450042 -0.2379605144
+Lemonhead                          0.104   39.14106  2.33564695 -1.2553404646
+Lifesavers big ring gummies        0.279   52.91139  1.19528766 -0.0783610246
+Peanut butter M&amp;M's                0.651   71.46505 -1.52223814  1.9291395890
+M&amp;M's                              0.651   66.57458 -0.76747561  1.2573539136
+Mike &amp; Ike                         0.325   46.41172  1.57487290  0.0664259746
+Milk Duds                          0.511   55.06407 -0.76836937  0.4192793946
+Milky Way                          0.651   73.09956 -3.69272218 -2.4933313173
+Milky Way Midnight                 0.441   60.80070 -3.23036513 -2.8201031327
+Milky Way Simply Caramel           0.860   64.35334 -3.04936226 -1.1774777304
+Mounds                             0.860   47.82975 -1.81292795  0.2120726312
+Mr Good Bar                        0.918   54.52645 -2.67327849  0.9217207344
+Nerds                              0.325   55.35405  1.93426895 -0.9133307225
+Nestle Butterfinger                0.767   70.73564 -2.97855081  0.8798835368
+Nestle Crunch                      0.767   66.47068 -2.92740488  0.8119013154
+Nik L Nip                          0.976   22.44534  1.63985272  0.4210217322
+Now &amp; Later                        0.325   39.44680  1.98070982  0.5117150919
+Payday                             0.767   46.29660 -2.39180556 -1.4839637512
+Peanut M&amp;Ms                        0.651   69.48379 -1.38897069  2.0947188031
+Pixie Sticks                       0.023   37.72234  1.67042227  0.8969792365
+Pop Rocks                          0.837   41.26551  1.76879348 -0.8060325640
+Red vines                          0.116   37.34852  2.12406849  0.1366822960
+Reese's Miniatures                 0.279   81.86626 -1.55210251  1.9287569793
+Reese's Peanut Butter cup          0.651   84.18029 -2.28427985  1.4648923293
+Reese's pieces                     0.651   73.43499 -1.40590761  2.3077984818
+Reese's stuffed with pieces        0.651   72.88790 -2.13382398  1.0787289654
+Ring pop                           0.965   35.29076  1.19274412 -1.7069749284
+Rolo                               0.860   65.71629 -1.61259322  0.1773734932
+Root Beer Barrels                  0.069   29.70369  2.10440254 -0.8711340556
+Runts                              0.279   42.84914  2.25699185 -1.1223199934
+Sixlets                            0.081   34.72200  0.81799664  1.1888290122
+Skittles original                  0.220   63.08514  1.29259129  0.2263705137
+Skittles wildberry                 0.220   55.10370  1.47148517  0.1118354559
+Nestle Smarties                    0.976   37.88719 -0.27556563  1.3792344137
+Smarties candy                     0.116   45.99583  2.60115214 -0.6047947520
+Snickers                           0.651   76.67378 -4.39576792 -1.7919312516
+Snickers Crisper                   0.651   59.52925 -4.01457335 -0.0347673522
+Sour Patch Kids                    0.116   59.86400  1.81551769  0.8879445215
+Sour Patch Tricksters              0.116   52.82595  1.97326660  0.7869473239
+Starburst                          0.220   67.03763  1.50658493  0.9437290830
+Strawberry bon bons                0.058   34.57899  2.80647837 -1.0331193111
+Sugar Babies                       0.767   33.43755 -0.01900559 -0.8219542293
+Sugar Daddy                        0.325   32.23100  0.19642038 -1.2073694698
+Super Bubble                       0.116   27.30386  1.99242820 -0.3915898648
+Swedish Fish                       0.755   54.86111  1.00547407  0.5003327040
+Tootsie Pop                        0.325   48.98265  0.84734171 -1.1060686710
+Tootsie Roll Juniors               0.511   43.06890 -0.40463667  0.5848580362
+Tootsie Roll Midgies               0.011   45.73675  0.66730732  1.3709464980
+Tootsie Roll Snack Bars            0.325   49.65350 -1.31149842  0.0009721286
+Trolli Sour Bites                  0.255   47.17323  1.85048456  0.5304055168
+Twix                               0.906   81.64291 -4.12909044 -0.2180299573
+Twizzlers                          0.116   45.46628  1.56312584 -0.1794588354
+Warheads                           0.116   39.01190  2.30707033 -1.2940268825
+Welch's Fruit Snacks               0.313   44.37552  1.84808801  0.5022006184
+Werther's Original Caramel         0.267   41.90431  0.68420363 -2.0146385440
+Whoppers                           0.848   49.52411 -1.42549552  1.3654147702
+                                     PC3         PC4         PC5          PC6
+100 Grand                   -2.186308676 -2.37159574 -0.66236243 -0.545218405
+3 Musketeers                 1.412198551  0.69943868 -0.16006665  0.382588420
+One dime                     2.060771178 -1.20067824 -0.26977985  0.094950530
+One quarter                  1.476492844 -1.00177141 -0.05093737  0.428354037
+Air Heads                   -0.929389343  0.41245656  0.33108524  0.188791601
+Almond Joy                   0.858108916  0.57249739  1.43200435  1.022273480
+Baby Ruth                    1.347834706  1.85505225 -0.53157179  0.026152894
+Boston Baked Beans           0.941899950  1.10219913 -0.01286555  1.147068667
+Candy Corn                  -0.840681586  0.83664703 -0.92992691  0.482570575
+Caramel Apple Pops          -0.207020586 -0.30186567 -1.26916612 -0.641471733
+Charleston Chew              1.675469334  0.46999498 -0.48839246  1.490541025
+Chewey Lemonhead Fruit Mix  -0.909617411  0.58609915 -0.64216946  0.867070020
+Chiclets                     1.000422079 -0.59998577 -0.82031918  0.835939962
+Dots                        -0.967135199  0.63622661 -0.57043885  0.625011322
+Dum Dums                    -0.385372660 -0.14796280  1.60464382 -0.712637531
+Fruit Chews                  0.978626618 -0.39164187 -0.64943194 -0.515343269
+Fun Dip                     -0.719415821 -0.08544003  1.64564645 -0.061325594
+Gobstopper                  -1.873874385  0.84237208  0.97535806  0.006638151
+Haribo Gold Bears           -0.431929774  0.33530766 -0.41418743 -0.076745232
+Haribo Happy Cola            0.054459647  0.16024129 -0.96450884  0.897177682
+Haribo Sour Bears           -0.379443632  0.28956535 -0.47964306  0.144138214
+Haribo Twin Snakes          -0.294528131  0.21556045 -0.58554144  0.501497845
+Hershey's Kisses             1.104739528 -0.30451907 -0.65415252 -0.956497265
+Hershey's Krackel           -1.154357778 -2.79294516  0.64433919  0.815979037
+Hershey's Milk Chocolate     0.218316614 -0.64942872  0.45257976  1.365951323
+Hershey's Special Dark       0.193067056 -0.62742342  0.48406856  1.259690716
+Jawbusters                   0.114043053 -0.54172092  0.74872541  0.777635266
+Junior Mints                 0.442156347 -0.08935729 -0.56772916 -0.100807494
+Kit Kat                     -0.545771148 -2.94691419  0.74560410 -0.651964126
+Laffy Taffy                  1.217408326 -0.81578254  0.12742282 -0.323401158
+Lemonhead                    1.125823900 -1.18755633  1.59348201 -0.612577970
+Lifesavers big ring gummies  0.814040659 -0.61506538  0.28553918 -0.405905368
+Peanut butter M&amp;M's         -0.815897653  2.27060871  0.70534888 -0.535487043
+M&amp;M's                       -1.260658369  0.98037043 -0.42260375 -0.093849007
+Mike &amp; Ike                  -1.114406454  0.84284942 -0.54748868  0.068855836
+Milk Duds                   -0.137573021 -0.01222490 -1.94930706 -1.088570940
+Milky Way                    0.843423990  0.70792542 -1.43541753 -0.603255019
+Milky Way Midnight           0.902884388  0.75904764 -1.60495490 -0.577210751
+Milky Way Simply Caramel    -1.382617058  0.15488883 -0.81154750 -0.095588630
+Mounds                       0.636094539 -0.91126847  0.34136052  1.562117376
+Mr Good Bar                  0.997161433  0.40634715  1.49882941  1.178267833
+Nerds                       -1.670281710  0.79359684  1.05269810 -0.612484674
+Nestle Butterfinger          0.348599786  0.94918411  1.66950147  0.246674393
+Nestle Crunch               -0.747159803 -2.97250665  0.66634611  0.310195315
+Nik L Nip                   -0.083217936 -0.24015596 -0.74139722  2.364290586
+Now &amp; Later                  0.460099768 -0.21340533 -0.64458895  0.275284807
+Payday                       2.091687409  1.65680787  0.57021053  1.685803617
+Peanut M&amp;Ms                 -0.260214925  1.89874716  0.67649842 -0.481270608
+Pixie Sticks                 1.394703254 -0.48031281 -1.00053741 -0.249857693
+Pop Rocks                   -1.567639814  0.42017068  0.96236780  1.036365445
+Red vines                   -0.115183020  0.27721045 -0.69083254 -0.068691578
+Reese's Miniatures           1.884620322  0.48605155  1.52874138 -1.896976303
+Reese's Peanut Butter cup   -0.156138940  1.63994489  1.62984822 -1.101118658
+Reese's pieces               0.136661895  1.64348077  0.71687442 -0.652294629
+Reese's stuffed with pieces -0.673152403  1.96066081  1.50741757 -0.638134777
+Ring pop                    -1.423826969  0.02570015  1.69809389  1.498435385
+Rolo                        -1.931879747  1.00697641 -1.75944281 -0.678446043
+Root Beer Barrels           -0.594335570  0.36204105  0.42962062 -0.109312144
+Runts                       -1.557678507  0.71996790  0.90293644 -0.227471967
+Sixlets                      1.093105891 -0.33001942 -0.89038600 -0.174585492
+Skittles original           -1.306145308  1.05900061 -0.37037605 -0.800924438
+Skittles wildberry          -1.232745536  0.99503181 -0.46191313 -0.492027764
+Nestle Smarties             -0.080047831 -0.03345921 -0.71703419  1.677902657
+Smarties candy               0.003482896 -0.21938457  0.89831080 -0.766691658
+Snickers                     1.434654778  1.89861891 -0.32409247 -0.999567686
+Snickers Crisper            -1.089868643 -1.42309414  0.28905186 -0.982077142
+Sour Patch Kids              0.863881832 -0.32795118 -0.44613213 -0.989653570
+Sour Patch Tricksters        0.928605869 -0.38435897 -0.52684967 -0.717267988
+Starburst                    0.487658690 -0.12150268 -0.34591253 -1.030380238
+Strawberry bon bons         -0.524069119  0.13960292  0.76654988 -0.423292666
+Sugar Babies                -1.802826526  0.92212945 -2.27338367  0.557052968
+Sugar Daddy                  0.520140143 -0.59663517 -1.58729466 -0.485682924
+Super Bubble                 1.481310204 -1.01767057 -0.03565422  0.216125641
+Swedish Fish                -1.068588828  0.59499272 -0.39241423  0.662591135
+Tootsie Pop                 -0.480874078 -0.23675349  1.88703233 -0.633721587
+Tootsie Roll Juniors         0.836999949 -0.59623669  0.05449315  0.394706045
+Tootsie Roll Midgies         1.179339290 -0.32789249 -0.77589776 -0.759442617
+Tootsie Roll Snack Bars      0.885976952 -0.78242207  0.28510912  0.328392863
+Trolli Sour Bites            0.254559391 -0.02435072 -0.56414212 -0.168850396
+Twix                        -1.943536689 -2.52917855 -0.49203516 -1.029755076
+Twizzlers                    1.179917535 -0.78310886  0.17417770 -0.481177950
+Warheads                     1.004249910 -1.11380521  1.59506307 -0.576609554
+Welch's Fruit Snacks         0.213204782 -0.03387254 -0.58742724  0.067119205
+Werther's Original Caramel   0.506488679 -0.97208672  0.00698052 -1.343145309
+Whoppers                    -2.759982292 -1.23030133 -0.46170658  0.678567795
+                                    PC7          PC8          PC9         PC10
+100 Grand                   -0.14340559  0.577224229  0.379148201 -0.154099543
+3 Musketeers                 2.02155526 -1.502574960  0.023832701 -0.155239068
+One dime                    -0.77220066  0.155622104 -0.453988975 -0.943783623
+One quarter                 -0.59089199  0.359134372 -0.638889823  0.095579648
+Air Heads                    0.96808076  1.012393252 -1.383012190 -0.573723493
+Almond Joy                  -0.66604596  0.608261288 -0.139059851 -0.312778705
+Baby Ruth                   -0.27477854  0.617961302  1.143067977  0.264099876
+Boston Baked Beans          -1.66290853  1.017203801  1.396216830 -0.973188567
+Candy Corn                  -0.17268382 -0.433778134 -0.173119296 -1.580718107
+Caramel Apple Pops          -0.77030933  1.705704289 -0.916479426 -0.201217892
+Charleston Chew              1.23825892 -1.445444979  0.265940391 -0.852594237
+Chewey Lemonhead Fruit Mix   0.51175007  0.500258867 -0.056700856 -0.274516517
+Chiclets                    -0.06670709  0.514147274  0.600474625  0.299142845
+Dots                         0.68287986  0.487777458 -0.109595061 -0.122162631
+Dum Dums                    -0.06881335 -0.229647214 -0.385161810 -0.858986682
+Fruit Chews                  0.62911226  0.295017216  0.431017129  0.094469913
+Fun Dip                     -0.22205535 -0.058799069 -0.432729164 -0.348623806
+Gobstopper                   0.09322099 -0.594393205  0.401434380  0.160051400
+Haribo Gold Bears            0.97316112  0.470072508 -0.021735861  0.618649969
+Haribo Happy Cola           -0.57777493 -0.279999961  0.174940628 -0.664580531
+Haribo Sour Bears            0.81700174  0.481462045  0.026531168  0.479623974
+Haribo Twin Snakes           0.56435691  0.499888780  0.104620713  0.254698661
+Hershey's Kisses            -0.15459157 -1.475048333  0.015418665 -0.009459574
+Hershey's Krackel            0.72869731 -0.058197261  0.589905081 -0.259828939
+Hershey's Milk Chocolate     0.09727415 -0.537271619 -1.211270861  0.556641044
+Hershey's Special Dark       0.17239789 -0.542750795 -1.234490726  0.623522410
+Jawbusters                  -0.86953189 -0.404938915  1.175121068  1.211984587
+Junior Mints                -0.27701048 -1.244289684 -0.125729538  0.657349544
+Kit Kat                      1.26789202 -0.308264629  0.627262392 -0.428229606
+Laffy Taffy                  0.50907401  0.902891431 -0.694575541 -0.358253574
+Lemonhead                   -0.46974919 -0.088239458  0.133629280  0.441715610
+Lifesavers big ring gummies  0.76717408  0.968451468 -0.856144679  0.130909678
+Peanut butter M&amp;M's         -0.31945944 -0.055419751  0.267660757 -0.221930007
+M&amp;M's                        0.23580574 -1.272394704 -0.712293695  0.050005905
+Mike &amp; Ike                   0.96217007  0.350296998 -0.220487198 -0.593471988
+Milk Duds                   -1.46793514 -0.532609515 -0.136911155  1.039501593
+Milky Way                    0.91522507 -0.708957591  0.004765911  0.843304841
+Milky Way Midnight           0.75050728 -0.825932767  0.046247663 -0.050365745
+Milky Way Simply Caramel    -0.56663709  0.057913957 -1.628250067  0.337544026
+Mounds                      -0.17156397 -0.536908890 -1.038014053  0.444568191
+Mr Good Bar                 -0.70645139  0.710404328 -0.083279402  0.319687965
+Nerds                        0.36162582 -0.677966908  0.395546909  0.241504770
+Nestle Butterfinger         -0.03583585  0.547351886 -0.418486899 -0.056067346
+Nestle Crunch                0.85793736 -0.137897493  0.670459908 -0.224206267
+Nik L Nip                   -0.37097983  0.877307522  0.390203352  1.144571263
+Now &amp; Later                  0.43215999  0.459054334  0.340332791  0.362285847
+Payday                       0.71659189  0.920899230  1.592516886 -0.586376631
+Peanut M&amp;Ms                 -0.49445201 -0.017712739  0.463012748  0.130263439
+Pixie Sticks                -0.45261662 -0.491657159  0.506958178 -0.721036477
+Pop Rocks                   -0.40726527 -0.314719629  0.614743430  1.229233468
+Red vines                    0.66734570  0.288409391  0.116010128 -0.683310675
+Reese's Miniatures          -0.34129661  0.391227548 -0.201912762  0.339292365
+Reese's Peanut Butter cup   -0.10711621  0.504507095 -0.813354976 -0.127457497
+Reese's pieces              -0.48369702  0.001608461  0.573552037  0.549292897
+Reese's stuffed with pieces -0.27656579  0.488051492 -0.924164172 -0.865127171
+Ring pop                    -0.64909630  0.323514628 -0.509522417  0.693685961
+Rolo                        -1.06073297 -0.430807299 -0.716390425  0.955937401
+Root Beer Barrels           -1.19510153 -1.555611980  0.748159981 -1.361887249
+Runts                        0.05500446 -0.683423916  0.490713003 -0.186267132
+Sixlets                     -0.66527067 -1.454385221  0.120551003 -0.694412596
+Skittles original            1.50687697  0.245536582 -0.396609466 -0.492989386
+Skittles wildberry           1.28849431  0.261464394 -0.329109954 -0.687411685
+Nestle Smarties             -1.00236322 -0.943766974 -0.095850762  0.891841882
+Smarties candy              -0.09224917 -0.697074269  0.957784710  0.645048933
+Snickers                     0.29375023  0.519082351  1.040500931  0.639420129
+Snickers Crisper            -0.99809936  1.715122168  1.597773064 -0.876877339
+Sour Patch Kids              1.01684337  0.317967197  0.319739180  0.748914211
+Sour Patch Tricksters        0.82427320  0.332012368  0.379260358  0.577472316
+Starburst                    1.20373631  0.352584423  0.178115491  0.966910650
+Strawberry bon bons         -0.21835972 -0.752170933  0.831798717 -0.257396978
+Sugar Babies                -1.67505130  0.548087948 -0.204221618 -0.392704656
+Sugar Daddy                 -1.85240975  0.941435233 -0.751459910 -0.659787353
+Super Bubble                 0.09347559  0.939439208 -0.530802993 -0.601257076
+Swedish Fish                 0.83851208  0.624071063 -0.159360361  0.838989403
+Tootsie Pop                 -0.18826747 -1.043909239 -0.721118894  0.326836317
+Tootsie Roll Juniors        -0.68468874 -0.662902544 -1.149669881 -0.284072969
+Tootsie Roll Midgies        -0.35278919 -1.510639321  0.074811904 -0.471079914
+Tootsie Roll Snack Bars      0.22536722 -0.875755689 -1.078720446 -0.723988086
+Trolli Sour Bites            0.72703429  0.389139607  0.215399333  0.265589321
+Twix                         0.13814854  0.601927243  0.390371217  0.606070076
+Twizzlers                    0.62061848  0.894755897 -0.729052624 -0.258947465
+Warheads                    -0.45482313 -0.087796992  0.096482954  0.378764818
+Welch's Fruit Snacks         0.62144223  0.428665533  0.229115315  0.300496305
+Werther's Original Caramel  -2.51219819 -0.091968746  0.028457521  0.448967578
+Whoppers                     0.16799768 -0.639281286  1.212121185 -1.054026246
+                                    PC11          PC12
+100 Grand                    0.141903843  0.0646988318
+3 Musketeers                -0.517927160 -0.1839471662
+One dime                    -0.515870807 -0.5107477914
+One quarter                 -0.986719399 -0.9582719109
+Air Heads                   -0.514453684  0.0442992399
+Almond Joy                   1.061148660  0.1889347102
+Baby Ruth                   -0.009085882  0.5798508261
+Boston Baked Beans           0.102073964 -0.1012981497
+Candy Corn                  -0.026369468 -0.6799350975
+Caramel Apple Pops           0.098522113  0.6962504166
+Charleston Chew             -0.299018234  0.5494017342
+Chewey Lemonhead Fruit Mix   0.133783407  0.3105973331
+Chiclets                     0.263138381  0.5337581991
+Dots                         0.085957526  0.1503797578
+Dum Dums                     0.026635152  0.1849692597
+Fruit Chews                  0.405402342  0.1399898762
+Fun Dip                     -0.240086957  0.1237990873
+Gobstopper                   0.173108273 -0.1944414618
+Haribo Gold Bears           -0.035818163 -0.2638818244
+Haribo Happy Cola           -0.210044044 -0.6879064447
+Haribo Sour Bears            0.007823919 -0.1176800541
+Haribo Twin Snakes           0.078430922  0.1188546962
+Hershey's Kisses             0.108560740  0.1984492942
+Hershey's Krackel           -0.295461506 -0.0817067486
+Hershey's Milk Chocolate     0.566669950 -0.3573702410
+Hershey's Special Dark       0.545675013 -0.4277036644
+Jawbusters                   0.107699541  0.1337584661
+Junior Mints                -0.278384695  0.0649489483
+Kit Kat                     -0.052463331 -0.3769186469
+Laffy Taffy                 -0.196159662  0.3026020451
+Lemonhead                   -0.165939908  0.0619011170
+Lifesavers big ring gummies -0.425911984 -0.0228900695
+Peanut butter M&amp;M's         -0.095957385  0.1200218111
+M&amp;M's                       -0.359922697 -0.1023879726
+Mike &amp; Ike                   0.252731956  0.1113757406
+Milk Duds                    0.120288784  0.3400578947
+Milky Way                   -0.327048378 -0.1552479006
+Milky Way Midnight          -0.014682753  0.2304632793
+Milky Way Simply Caramel     1.024026651 -0.2533060125
+Mounds                       0.664244259 -0.1415021722
+Mr Good Bar                  0.860817575  0.0210418054
+Nerds                        0.214795902 -0.3936975444
+Nestle Butterfinger          0.931659519 -0.3100685916
+Nestle Crunch               -0.210210679 -0.1731325150
+Nik L Nip                   -0.293659295  0.4597035356
+Now &amp; Later                  0.182098894  0.1806417362
+Payday                      -0.517961675 -0.7729766006
+Peanut M&amp;Ms                 -0.124891428  0.1319358415
+Pixie Sticks                 0.100340132 -0.7378511713
+Pop Rocks                   -0.196822517 -0.1936682261
+Red vines                    0.459814126  0.3438211129
+Reese's Miniatures          -0.538620165 -0.0689054242
+Reese's Peanut Butter cup   -0.769615618 -0.1005437626
+Reese's pieces              -0.190638431 -0.0005861225
+Reese's stuffed with pieces -0.632341326  0.2335945192
+Ring pop                    -0.801535980  0.0735408387
+Rolo                        -0.177541179  0.0787870205
+Root Beer Barrels            0.275586696 -0.7082327026
+Runts                        0.357472263 -0.0585635801
+Sixlets                      0.295248736  0.7459023430
+Skittles original            0.235345367 -0.2795750540
+Skittles wildberry           0.296377074 -0.0751177198
+Nestle Smarties             -0.546823295  0.4628839641
+Smarties candy               0.369028845 -0.2022435492
+Snickers                    -0.064039216  0.0911696493
+Snickers Crisper             0.668926998  0.6306015108
+Sour Patch Kids              0.190355889 -0.3186623415
+Sour Patch Tricksters        0.244173747 -0.1383715363
+Starburst                    0.055007728 -0.5130782116
+Strawberry bon bons          0.567295681  0.1543709171
+Sugar Babies                -0.026264253 -0.4541934821
+Sugar Daddy                 -0.269135682 -0.2885121237
+Super Bubble                -0.099471654  0.6537195364
+Swedish Fish                -0.260036175 -0.2507351031
+Tootsie Pop                 -0.137911107  1.2506316262
+Tootsie Roll Juniors        -0.704615875  0.5695856300
+Tootsie Roll Midgies         0.266947340  0.4724506497
+Tootsie Roll Snack Bars      1.173413519 -0.0373596827
+Trolli Sour Bites            0.205354764  0.0146955266
+Twix                        -0.048120393 -0.3530484324
+Twizzlers                   -0.227333151  0.1981702880
+Warheads                    -0.167107014  0.0702649429
+Welch's Fruit Snacks         0.173167709  0.0727669700
+Werther's Original Caramel  -0.298604763 -0.8335356607
+Whoppers                    -1.220426934  0.7201599382</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(my_data) <span class="sc">+</span> </span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>        <span class="fu">aes</span>(<span class="at">x=</span>PC1, <span class="at">y=</span>PC2, </span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">size=</span>winpercent<span class="sc">/</span><span class="dv">100</span>,  </span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">text=</span><span class="fu">rownames</span>(my_data),</span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">label=</span><span class="fu">rownames</span>(my_data)) <span class="sc">+</span></span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">geom_point</span>(<span class="at">col=</span>my_cols)</span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a>p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q24. Complete the code to generate the “Halloween Candy PCA Space Map” above. Be sure to have legable labels along with a plot title and subtitle:</p>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">geom_text_repel</span>(<span class="at">size=</span><span class="fl">3.3</span>, <span class="at">col=</span>my_cols, <span class="at">max.overlaps =</span> <span class="dv">7</span>)  <span class="sc">+</span> </span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Halloween Candy PCA Space Map"</span>,</span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Principal Component Analysis of Halloween Candy"</span>,</span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"PC1"</span>,</span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"PC2"</span></span>
+<span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co">#library(plotly)</span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="co">#ggplotly(p)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pca<span class="sc">$</span>rotation) <span class="sc">+</span></span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(PC1, <span class="fu">reorder</span>(<span class="fu">row.names</span>(pca<span class="sc">$</span>rotation),PC1),<span class="at">fill=</span>PC1)<span class="sc">+</span></span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-33-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q25. Complete the code to generate the loadings plot above. What original variables are picked up strongly by PC1 in the positive direction? Do these make sense to you? Where did you see this relationship highlighted previously?</p>
+</blockquote>
+<p>Fruity, pluribus, and hard are picked up positively by PC1. This makes sense because the fruity candies were correlated with being pluribus and hard.</p>
+<blockquote class="blockquote">
+<p>Q26. Based on your exploratory analysis, correlation findings, and PCA results, what combination of characteristics appears to make a “winning” candy? How do these different analyses (visualization, correlation, PCA) support or complement each other in reaching this conclusion?</p>
+</blockquote>
+<p>A winning candy is a chocolate, bar, with a lower pricepoint.</p>
+<p>##Mystery Dataset Analysis</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read a mystery 3D dataset - what could it be?</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"mystery.csv"</span>)</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(m)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     x    y    z
+1 40.6 28.3 -1.1
+2 40.1 30.4 -1.1
+3 40.7 31.1 -1.1
+4 42.0 30.4 -1.1
+5 43.5 28.3 -1.1
+6 37.5 28.3 14.5</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scatterplot3d)</span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="fu">scatterplot3d</span>(m)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-35-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<ol start="27" type="1">
+<li>Hmm… can you tell what the mystery dataset represents from this 3D plot? Hint: It is something that goes well with chocolate in Barry’s opnion.</li>
+</ol>
+</blockquote>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Compute the covariance matrix</span></span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>cij <span class="ot">&lt;-</span> <span class="fu">cov</span>(m)</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>cij</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             x           y           z
+x 2036.5727580 134.9131571  -0.2923907
+y  134.9131571 761.6970573   0.0343026
+z   -0.2923907   0.0343026 553.4070615</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Eigen decomposition of the covariance matrix</span></span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>ans <span class="ot">&lt;-</span> <span class="fu">eigen</span>(cij)</span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a>eigenval <span class="ot">&lt;-</span> ans<span class="sc">$</span>values   <span class="co"># variance captured by each PC</span></span>
+<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>eigenvec <span class="ot">&lt;-</span> ans<span class="sc">$</span>vectors  <span class="co"># the new axes (principal components)</span></span>
+<span id="cb77-6"><a href="#cb77-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a><span class="co"># How much variance does each PC capture?</span></span>
+<span id="cb77-8"><a href="#cb77-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cumsum</span>(eigenval) <span class="sc">/</span> <span class="fu">sum</span>(eigenval) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  61.18  83.49 100.00</code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q28. What percentage of the total variance is captured by the first two principal components together? Does this seem like enough to get a meaningful 2D representation of a 3D object?</p>
+</blockquote>
+<p>83.49% of total variance is captured by the first two principal components. This seems like enough to get a meaningful 2d representation.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3: Project data onto the top 2 eigenvectors</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(m) <span class="sc">%*%</span> eigenvec[, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Set some colnames for easier plotting</span></span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(scores) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"PC1"</span>, <span class="st">"PC2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(scores)<span class="sc">+</span></span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(PC1,<span class="sc">-</span>PC2)<span class="sc">+</span></span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-39-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q29. What is the mystery dataset? Does it make sense that PCA was able to recover a recognizable 2D view from 3D data? What has been “lost” in the reduction from 3D to 2D?</p>
+</blockquote>
+<p>The mystery dataset is a teapot. It makes sense that the PCA was able to make a 2D version, because a teapot is recognizeable in 3 dimensions. The third dimension has been lost, that shows the width of the pot and spout.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify with prcomp() - note no scaling needed here</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(m)</span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Importance of components:
+                           PC1     PC2     PC3
+Standard deviation     45.2846 27.3418 23.5246
+Proportion of Variance  0.6118  0.2230  0.1651
+Cumulative Proportion   0.6118  0.8349  1.0000</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(p<span class="sc">$</span>x) <span class="sc">+</span></span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(PC1, PC2) <span class="sc">+</span></span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size=</span><span class="dv">2</span>, <span class="at">col=</span><span class="st">"steelblue"</span>, <span class="at">alpha=</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Mystery dataset: PCA projection"</span>,</span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle=</span><span class="st">"3D structure recovered in 2D"</span>) <span class="sc">+</span></span>
+<span id="cb83-6"><a href="#cb83-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class10lab_files/figure-html/unnamed-chunk-41-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q.30Do the results from prcomp() match your manual eigen decomposition? The scores may differ in sign (direction) — this is normal and does not affect interpretation. Why do you think this is?</p>
+</blockquote>
+<p>Yes, they do, both make a teapot. The direction is arbitrary, and negative and positive values are all relative.</p>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
